@@ -28,7 +28,7 @@ export async function open(userId, lane, fp, device) {
 export async function start(req, res, userId, lane) {
   const { session, token } = await open(userId, lane, fingerprint(req), (req.headers['user-agent'] ?? '').slice(0, 120));
   setCookie(res, token, config.sessionMs);
-  req.trace?.('SESSION', 'Token issued and bound to this device', { token, fingerprint: session.fp, expires: new Date(session.expiresAt).toISOString() });
+  req.trace?.('SESSION', 'Token issued and bound to this device', { 'token (shortened)': token.slice(0, 12) + '…', fingerprint: session.fp, expires: new Date(session.expiresAt).toISOString() });
 }
 
 // All checks in one place. The hijack simulator in the lab uses the same function.
