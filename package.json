@@ -1,0 +1,32 @@
+{
+  "name": "shadownet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "seed": "node server/src/runSeed.js",
+    "seed:demo": "node server/src/runSeed.js --demo",
+    "reset": "node server/src/runSeed.js --demo --fresh",
+    "dev": "concurrently -n server,website -c cyan,yellow \"node --watch server/src/index.js\" \"vite client\"",
+    "build": "vite build client",
+    "start": "node server/src/index.js",
+    "doctor": "node scripts/doctor.js",
+    "map": "node scripts/requirementMap.js",
+    "test": "node --test tests/crypto.test.js tests/pixels.test.js tests/api.test.js"
+  },
+  "dependencies": {
+    "concurrently": "^9.1.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mongoose": "^8.9.0",
+    "nodemailer": "^6.9.16",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
+  }
+}

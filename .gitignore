@@ -1,0 +1,19 @@
+# Packages
+node_modules/
+
+# Secrets. The .env file must never be uploaded.
+.env
+.env.*
+!.env.example
+
+# Built files
+client/dist/
+showcase/index.html
+showcase/keys.cache.json
+
+# Logs, editors and operating systems
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
