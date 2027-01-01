@@ -27,26 +27,107 @@ It was built by **Group 5** for a university course in cryptography and cryptana
 
 ## Features
 
-Every page is explained, with a picture, in **[docs/FEATURES.md](docs/FEATURES.md)**.
+Longer explanations are in **[docs/FEATURES.md](docs/FEATURES.md)**.
+
+**Jump to:** [Signing in](#signing-in) · [The network](#the-network) · [Messages](#messages) · [Hidden pictures](#hidden-pictures) · [Missions and travel](#missions-and-travel) · [Orders and safety](#orders-and-safety) · [Analysis lab](#analysis-lab) · [For the handler](#for-the-handler)
+
+### Signing in
 
 | | |
 |---|---|
-| ![Situation page with a live globe](docs/screenshots/situation.jpg) | ![An opened dispatch on paper with a photo](docs/screenshots/dispatches.jpg) |
-| **Situation.** A live globe shows stations and signal routes. Click a city to open its map. | **Dispatches.** Encrypted and signed messages with photos, replies and read receipts. |
-| ![A dispatch burning away](docs/screenshots/burning.jpg) | ![Ciphertext written as harmless sentences](docs/screenshots/cover-text.jpg) |
-| **Burn after reading.** The ciphertext is erased. Only a signed receipt remains. | **Cover text.** Ciphertext becomes harmless sentences, and can be turned back. |
-| ![Boring freight company page](docs/screenshots/decoy-desk.jpg) | ![Dead-man switch with a countdown](docs/screenshots/dead-man-switch.jpg) |
-| **Duress password.** A second password opens a boring fake company site and quietly warns the handler. | **Dead-man switch.** If an agent stops checking in, sealed letters go to the chosen people. |
-| ![Directive console with three key locks](docs/screenshots/directive-urgent.jpg) | ![A picture that carries a hidden message](docs/screenshots/image-developed.jpg) |
-| **Split-key directives.** An order opens only when enough holders turn their keys (Shamir). | **Image drop.** Hide an encrypted message in a picture and leave it for an agent. |
-| ![A broken safe after an attack](docs/screenshots/analysis-broken.jpg) | ![The same attack fails against ShadowNet](docs/screenshots/analysis-held.jpg) |
-| **Analysis lab.** Nine real attacks break badly made keys. | **The same attacks on ShadowNet.** See what good key sizes and padding change. |
-| ![Plane flying over the globe](docs/screenshots/flight.jpg) | ![Mission briefing with a tape recorder](docs/screenshots/mission-briefing.jpg) |
-| **Transport.** Order a signed ticket under a cover name and fly to one of 59 cities. | **Missions.** The server tells the briefing only after the agent has landed in the city. |
-| ![Tamper lab showing one flipped bit](docs/screenshots/tamper-lab.jpg) | ![Integrity audit that found one changed record](docs/screenshots/integrity-audit.jpg) |
-| **Tamper lab.** Attack the database directly and watch the record lock itself. | **Integrity audit.** One click checks the HMAC of every row and the whole audit ledger. |
+| ![Two-step sign-in](docs/screenshots/code-dial.jpg) | ![RSA keycard](docs/screenshots/second-factor.jpg) |
+| **Two-step sign-in.** After the password, a six-digit code comes by email. Dial it or type it. | **RSA keycard.** Or prove who you are with a private key stored on your own device. |
+| ![Request access](docs/screenshots/register.jpg) | ![Forgot password](docs/screenshots/forgot-password.jpg) |
+| **Request access.** New agents choose two passwords and wait for a handler to approve them. | **Forgot password.** Reset it with an email code. The page never says if an account exists. |
+| ![Duress password](docs/screenshots/decoy-desk.jpg) | ![Panic wipe](docs/screenshots/panic-wipe.jpg) |
+| **Duress password.** The second password opens a boring fake company site and warns the handler quietly. | **Panic wipe.** One click cancels every session on every device. |
 
-Also included: two-step sign-in by email code or RSA keycard, masked voice messages, Google satellite map and Street View, key rotation, a hash-chained audit ledger, threat levels, a panic wipe, and a live inspector that shows the real numbers behind each step.
+### The network
+
+| | |
+|---|---|
+| ![Live globe](docs/screenshots/situation.jpg) | ![City missions](docs/screenshots/city-map.jpg) |
+| **Live globe.** Stations and signal routes. Click a city to open its map. | **City missions.** Every city has a map with its missions. Briefings are only for the leader and handlers. |
+| ![Threat levels](docs/screenshots/threat-crimson.jpg) | ![Crimson mode](docs/screenshots/threat-crimson-dispatches.jpg) |
+| **Threat levels.** Green, amber and crimson change the light of the whole system. | **Crimson mode.** Only essential dispatches stay visible, and the handler is warned. |
+| ![Encrypted dossier](docs/screenshots/dossier.jpg) | ![God’s eye](docs/screenshots/gods-eye.png) |
+| **Encrypted dossier.** Each field of the profile is its own RSA ciphertext. | **God’s eye.** A real Google satellite map with Street View. Jump to any place in the world. |
+
+### Messages
+
+| | |
+|---|---|
+| ![Dispatches](docs/screenshots/dispatches.jpg) | ![Conversations](docs/screenshots/conversation.jpg) |
+| **Dispatches.** Encrypted and signed messages, with encrypted photos. | **Conversations.** Replies and read receipts. Each reply can burn alone. |
+| ![Burn after reading](docs/screenshots/burning.jpg) | ![Burn receipt](docs/screenshots/burn-receipt.jpg) |
+| **Burn after reading.** A read limit or a timer destroys the message. | **Burn receipt.** A signed receipt proves what was destroyed, without showing it. |
+| ![Cover text](docs/screenshots/cover-text.jpg) | ![Numbers station](docs/screenshots/raw-ciphertext.jpg) |
+| **Cover text.** Ciphertext becomes harmless sentences, and can be turned back. | **Numbers station.** The raw ciphertext can be read aloud like an old spy radio. |
+| ![Flash priority](docs/screenshots/flash-priority.jpg) | ![Crypto inspector](docs/screenshots/crypto-inspector.jpg) |
+| **Flash priority.** An emergency message takes over the screen. | **Crypto inspector.** Shows the real numbers behind every step, live. |
+| ![Masked voice messages](docs/screenshots/voice-player.jpg) | ![Cracking player](docs/screenshots/voice-crack.jpg) |
+| **Masked voice messages.** You write it. The listener hears a stranger. | **Cracking player.** After the last play, the player breaks and the message is gone. |
+
+### Hidden pictures
+
+| | |
+|---|---|
+| ![Image drop](docs/screenshots/image-drop.jpg) | ![The real message](docs/screenshots/image-developed.jpg) |
+| **Image drop.** Hide an encrypted message, photo or map in a picture and leave it in a city. | **The real message.** The right passphrase brings the secret out. |
+| ![The harmless message](docs/screenshots/image-harmless-message.jpg) | ![Enemy scanner](docs/screenshots/enemy-scanner.jpg) |
+| **The harmless message.** A second passphrase opens something innocent, for a captor. | **Enemy scanner.** Play the enemy and search a picture for traces. |
+
+### Missions and travel
+
+| | |
+|---|---|
+| ![Mission offers](docs/screenshots/missions.jpg) | ![Briefing](docs/screenshots/mission-briefing.jpg) |
+| **Mission offers.** Choose an offer, earn points and rise from Recruit to Legend. | **Briefing.** Told only after the agent has landed in the city. |
+| ![Field work](docs/screenshots/mission-field-work.jpg) | ![RSA safe](docs/screenshots/mission-rsa-safe.jpg) |
+| **Field work.** Meet the contact, say the phrase and reach the target on the map. | **RSA safe.** Open a safe by decrypting its code with real RSA. |
+| ![Transport](docs/screenshots/transport.jpg) | ![Signed ticket](docs/screenshots/boarding-pass.jpg) |
+| **Transport.** Choose one of 59 cities, a class, a seat and a cover name. | **Signed ticket.** Encrypted with ElGamal, signed with ECDSA and checked at the gate. |
+| ![Flight](docs/screenshots/flight.jpg) | ![Passport](docs/screenshots/passport.jpg) |
+| **Flight.** The plane follows the shortest way over the globe. | **Passport.** One stamp for every landing. |
+
+### Orders and safety
+
+| | |
+|---|---|
+| ![Split-key directives](docs/screenshots/directive-countdown.jpg) | ![Opened order](docs/screenshots/directive-opened.jpg) |
+| **Split-key directives.** An order opens only when enough holders turn their keys (Shamir). | **Opened order.** The key is rebuilt, and the holders sign that they have read it. |
+| ![Ask for a decision](docs/screenshots/directive-form.jpg) | ![Dead-man switch](docs/screenshots/dead-man-switch.jpg) |
+| **Ask for a decision.** Agents can ask others to decide something with them. | **Dead-man switch.** Hold the fingerprint to check in before the timer ends. |
+| ![Duress PIN](docs/screenshots/dead-man-pin.jpg) | ![Going dark](docs/screenshots/dead-man-dark.jpg) |
+| **Duress PIN.** The second PIN looks normal, but warns the handler and locks the letters. | **Going dark.** No check-in? The sealed letters go to the chosen people. |
+| ![Key management](docs/screenshots/keys.jpg) | ![Key rotation](docs/screenshots/key-rotation.jpg) |
+| **Key management.** Every agent has RSA, ElGamal and ECC keys with fingerprints. | **Key rotation.** New keys, all records encrypted again, old private keys destroyed. |
+
+### Analysis lab
+
+| | |
+|---|---|
+| ![Track a signal](docs/screenshots/analysis-track.jpg) | ![Read the evidence](docs/screenshots/analysis-evidence.jpg) |
+| **Track a signal.** Nine rival stations each made one real mistake. | **Read the evidence.** Find the mistake and choose the attack that fits. |
+| ![Break it](docs/screenshots/analysis-broken.jpg) | ![Attack ShadowNet](docs/screenshots/analysis-held.jpg) |
+| **Break it.** Fermat, Wiener, Pollard, Håstad and five more attacks. | **Attack ShadowNet.** Run the same attack against the keys of this project. |
+| ![Bigger keys](docs/screenshots/analysis-bigger-keys.jpg) | ![Break it yourself](docs/screenshots/analysis-puzzle.jpg) |
+| **Bigger keys.** Measure how fast the work grows with the key size. | **Break it yourself.** Factor a small RSA number by hand, against the clock. |
+
+### For the handler
+
+| | |
+|---|---|
+| ![Access requests](docs/screenshots/console-requests.jpg) | ![Accounts](docs/screenshots/console-accounts.jpg) |
+| **Access requests.** Approve or decline new agents. | **Accounts.** Suspend, restore or burn an account. |
+| ![Alerts](docs/screenshots/duress-alert.jpg) | ![Integrity audit](docs/screenshots/integrity-audit.jpg) |
+| **Alerts.** Duress, missed check-ins and tampering. | **Integrity audit.** Checks the HMAC of every row in the database. |
+| ![Heartbeat wall](docs/screenshots/heartbeats.jpg) | ![Black box ledger](docs/screenshots/black-box-ledger.jpg) |
+| **Heartbeat wall.** The check-in timers of all agents. | **Black box ledger.** Security events in a hash chain. |
+| ![Posture and keys](docs/screenshots/console-posture-and-keys.jpg) | ![Plan missions](docs/screenshots/mission-planning.jpg) |
+| **Posture and keys.** Set the threat level, or give everyone new keys. | **Plan missions.** Click the city map and choose a leader. |
+| ![Tamper lab](docs/screenshots/tamper-lab.jpg) | ![Session hijack simulator](docs/screenshots/session-hijack.jpg) |
+| **Tamper lab.** Change one bit in the database and watch the record lock itself. | **Session hijack simulator.** Try to steal and replay a real session token. |
 
 ## Run it on your computer
 

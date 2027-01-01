@@ -57,6 +57,14 @@ The first page after signing in. The globe turns, zooms and shows stations and s
 
 The **light in the top bar** is the agent's own threat level: green, amber or crimson. At crimson, only essential dispatches stay visible. **Panic wipe** cancels every session on every device.
 
+| Crimson | Hidden dispatches |
+|---|---|
+| ![Situation page at crimson](screenshots/threat-crimson.jpg) | ![Dispatches at crimson](screenshots/threat-crimson-dispatches.jpg) |
+
+| Panic wipe | Afterwards |
+|---|---|
+| ![Panic wipe](screenshots/panic-wipe.jpg) | ![Sign-in page after a panic wipe](screenshots/panic-wipe-done.jpg) |
+
 ![City map of Istanbul](screenshots/city-map.jpg)
 
 A click on a city opens its map with the missions there. The streets are drawn by the application. They are not real.
@@ -71,17 +79,25 @@ Encrypted messages with photos, mission links, replies and read receipts. Each o
 
 The author chooses who can read it, its priority, a read limit and a timer.
 
+![Conversation under a dispatch](screenshots/conversation.jpg)
+
+Replies stay under the dispatch. The author sees who opened it and when.
+
 ### Burn after reading
 
 ![Burning dispatch](screenshots/burning.jpg)
 
 When the last read is used or the timer ends, the server erases the ciphertext, the signature and the photo. A signed receipt with the hash of the destroyed ciphertext stays as proof.
 
+![Burn receipt](screenshots/burn-receipt.jpg)
+
 ### Cover text
 
 ![Cover text](screenshots/cover-text.jpg)
 
 Every 4 bits of ciphertext choose one of 16 words. The result reads like a travel plan, a restaurant review or a cargo list. The page decodes it again and compares it with the original. The **Raw ciphertext** tab can also read the numbers aloud like a numbers station.
+
+![Raw ciphertext and numbers station](screenshots/raw-ciphertext.jpg)
 
 ### Flash priority
 
@@ -96,6 +112,8 @@ A Flash dispatch takes over the screen of everyone who receives it.
 | ![Voice player](screenshots/voice-player.jpg) | ![Voice studio with six masks](screenshots/voice-studio.jpg) |
 
 The sender writes a text and chooses one of six masks. The listener's own computer speaks it with a false voice. No sound is recorded or sent, only the encrypted text and the settings of the mask. With a limit, the player cracks after the last play.
+
+![Cracking voice player](screenshots/voice-crack.jpg)
 
 ## Missions
 
@@ -117,7 +135,15 @@ The sender writes a text and chooses one of six masks. The listener's own comput
 
 Each mistake costs 25 points. The ranks are Recruit, Operative, Specialist, Shadow and Legend.
 
+![Planning a mission on the city map](screenshots/mission-planning.jpg)
+
+Handlers can also plan missions: click the map, write the briefing and choose a leader.
+
 ## Transport
+
+| Departure board | Passport |
+|---|---|
+| ![Departure board](screenshots/departure-board.jpg) | ![Passport with stamps](screenshots/passport.jpg) |
 
 | Choose class, seat and name | Boarding pass |
 |---|---|
@@ -145,9 +171,17 @@ Hide a message, a small photo or a marked map in a picture. Everything is encryp
 - A second passphrase can open a harmless message for a captor. A picture with one message and a picture with two look the same.
 - The finished picture can be left at a place in a city for one agent.
 
+| Hide a marked map | Harmless message for a captor |
+|---|---|
+| ![Hiding a marked map](screenshots/image-hide-map.jpg) | ![Harmless message](screenshots/image-harmless-message.jpg) |
+
 ![Enemy scanner](screenshots/enemy-scanner.jpg)
 
 The **enemy scanner** searches a picture for traces. Here it finds a message that was hidden with a simple tool. The same message hidden by ShadowNet can be scanned for comparison.
+
+![Scanner finds nothing in the ShadowNet picture](screenshots/enemy-scanner-clean.jpg)
+
+This scanner finds nothing in the ShadowNet picture. Stronger tests exist, so messages should stay short.
 
 ## Directives
 
@@ -162,6 +196,14 @@ Serious orders need agreement. The order is encrypted with a new key. That key i
 
 Handlers seal orders. Operatives can ask other agents to decide something with them.
 
+| Countdown | Opened |
+|---|---|
+| ![Keys turned during a countdown](screenshots/directive-countdown.jpg) | ![Opened directive](screenshots/directive-opened.jpg) |
+
+| The order and the curve | Ask for a decision |
+|---|---|
+| ![Declassified order with the Shamir curve](screenshots/directive-order.jpg) | ![Form to ask for a decision](screenshots/directive-form.jpg) |
+
 ## Dead-man switch
 
 ![Dead-man switch](screenshots/dead-man-switch.jpg)
@@ -169,6 +211,18 @@ Handlers seal orders. Operatives can ask other agents to decide something with t
 The agent checks in by holding the fingerprint. If no check-in comes before the timer and a grace period end, the sealed letters are encrypted again for the people who should read them. Timers run from 1 minute to 72 hours, and reminders are sent by email.
 
 With a **duress PIN**, the check-in looks normal but warns the handler and locks the letters.
+
+| Sealed letters | PIN |
+|---|---|
+| ![Letters](screenshots/dead-man-letters.jpg) | ![PIN keypad](screenshots/dead-man-pin.jpg) |
+
+| Warning on every page | Time ran out |
+|---|---|
+| ![Warning strip](screenshots/dead-man-warning.jpg) | ![You went dark](screenshots/dead-man-dark.jpg) |
+
+| The handler receives the letter | The duress PIN in the alerts |
+|---|---|
+| ![Released letter](screenshots/dead-man-released.jpg) | ![Duress alert](screenshots/duress-alert.jpg) |
 
 ## Dossier and keys
 
@@ -179,6 +233,8 @@ The agent's profile. Each field is its own RSA ciphertext. Both passwords can be
 ![Keys page](screenshots/keys.jpg)
 
 Every agent has an RSA, an ElGamal and an ECC key pair. **Rotate all keys** makes new ones, encrypts all records again and destroys the old private keys. A copy of the private keys can be taken, locked with a passphrase.
+
+![New keys after a rotation](screenshots/key-rotation.jpg)
 
 ## Analysis lab
 
@@ -208,7 +264,11 @@ Nine rival radio stations each made one real mistake with their cryptography.
 
 ![Graph of the time needed for bigger keys](screenshots/analysis-bigger-keys.jpg)
 
+![RSA puzzle](screenshots/analysis-puzzle.jpg)
+
 ## God's eye
+
+![God's eye](screenshots/gods-eye.png)
 
 A satellite map with Street View. With a Google Maps key, a click on a street puts the agent there. Without a key, a simpler version opens. Only the chosen place is sent to Google. [How to set it up](SETUP.md#google-maps-optional)
 
