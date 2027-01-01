@@ -127,7 +127,7 @@ export async function rotate(userId, newPairs, trace) {
   const oldIds = old.map((k) => k._id);
   let records = 0, skipped = 0;
   const each = async (Model, query, fn) => {
-    for (const row of await list(Model, query)) {
+    for (const row of await list(Model, query, { limit: 1e9 })) {
       if (row._tampered) { skipped++; continue; }
       await fn(row); await put(Model, row); records++;
     }
