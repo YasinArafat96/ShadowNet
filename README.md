@@ -228,7 +228,7 @@ shadownet/
 ## Known limits
 
 - The server can decrypt data for allowed users. This is encryption at rest, not end-to-end encryption.
-- Dates, status and role can be read in the database. The HMAC only protects them from changes.
+- Dates, status, role, who sent a message to whom, browser name and event types can be read in the database. The HMAC only protects them from changes.
 - A row HMAC cannot notice a deleted row, or an old valid copy that was put back. The ledger covers this for security events only.
 - BigInt arithmetic in JavaScript does not run in constant time.
 - The crypto inspector shows private values on purpose. Set `LAB_MODE=false` to turn it off.
