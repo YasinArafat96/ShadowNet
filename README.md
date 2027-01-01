@@ -20,7 +20,7 @@
 
 ShadowNet is a web application where field agents send secret messages, travel between cities, carry out missions and protect their keys, while a handler watches over the network.
 
-It was built by **Team:** Md. Yasin Arafat, Rafi Ali, Nusrat Zahin Chowdhury for a university course in cryptography and cryptanalysis. RSA, ElGamal, elliptic curves, SHA-256, HMAC and Shamir secret sharing are all implemented in [`shared/crypto`](shared/crypto), without a cryptography library and without any symmetric cipher.
+It was built by **Md. Yasin Arafat, Rafi Ali, Nusrat Zahin Chowdhury** for a university course in cryptography and cryptanalysis. RSA, ElGamal, elliptic curves, SHA-256, HMAC and Shamir secret sharing are all implemented in [`shared/crypto`](shared/crypto), without a cryptography library and without any symmetric cipher.
 
 > [!WARNING]
 > This is a course project for learning. Do not use it to protect real secrets. See [Known limits](#known-limits).
