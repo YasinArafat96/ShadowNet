@@ -233,3 +233,4 @@ shadownet/
 - BigInt arithmetic in JavaScript does not run in constant time.
 - The crypto inspector shows private values on purpose. Set `LAB_MODE=false` to turn it off.
 - City maps are simplified drawings. Only the God's eye page uses real maps.
+- Key rotation covers user keys only. The system key (alerts, ledger, missions and directives) and the master key (locks all private keys) are not rotated yet. This is future work.
